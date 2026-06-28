@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Match tasks collection
+    match /tasks/{taskId} {
+      allow read, write: if true;
+    }
+
+    // Match daily_plans collection
+    match /daily_plans/{planId} {
+      allow read, write: if true;
+    }
+  }
+}

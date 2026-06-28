@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "Subtask": {
+      "title": "Subtask",
+      "description": "A micro-step of a larger task",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the subtask" },
+        "title": { "type": "string", "description": "Title of the subtask" },
+        "completed": { "type": "boolean", "description": "Completion status" }
+      },
+      "required": ["id", "title", "completed"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A high-priority task with deadlines and proactive companion insights",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the task" },
+        "description": { "type": "string", "description": "Detailed description of the task" },
+        "category": { "type": "string", "enum": ["Work", "Personal", "Health", "Errands", "Finance", "Other"], "description": "Focus area category" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"], "description": "Urgency rating" },
+        "deadline": { "type": "string", "description": "ISO-8601 date-time string" },
+        "completed": { "type": "boolean", "description": "Completion status" },
+        "recurrence": { "type": "string", "enum": ["none", "daily", "weekly", "monthly"], "description": "Task repetition schedule" },
+        "subtasks": { "type": "array", "description": "Actionable micro-steps" },
+        "whyUrgent": { "type": "string", "description": "AI explanation of why this is urgent" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" }
+      },
+      "required": ["title", "priority", "deadline", "category", "completed", "createdAt"]
+    },
+    "ScheduleItem": {
+      "title": "ScheduleItem",
+      "description": "An hourly slot in a daily plan",
+      "type": "object",
+      "properties": {
+        "time": { "type": "string", "description": "Time label, e.g. 09:00 AM" },
+        "taskId": { "type": "string", "description": "Assigned task ID" },
+        "notes": { "type": "string", "description": "Focus of this slot" }
+      },
+      "required": ["time", "notes"]
+    },
+    "DailyPlan": {
+      "title": "DailyPlan",
+      "description": "A daily action plan with prioritized schedule blocks",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "description": "The date of the plan (YYYY-MM-DD)" },
+        "schedule": { "type": "array", "description": "Hourly schedule blocks" },
+        "prioritizedTaskIds": { "type": "array", "description": "IDs of tasks ordered by relevance" },
+        "notes": { "type": "string", "description": "General daily strategy and routine ideas" },
+        "createdAt": { "type": "string", "description": "Creation timestamp" }
+      },
+      "required": ["date", "schedule", "prioritizedTaskIds", "notes", "createdAt"]
+    }
+  },
+  "firestore": {
+    "tasks": {
+      "schema": "Task",
+      "description": "Collection of tasks managed by ActNow AI"
+    },
+    "daily_plans": {
+      "schema": "DailyPlan",
+      "description": "Collection of curated daily plans"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "ActNow AI",
+  "description": "An AI productivity companion that proactively plans, prioritizes, and breaks down your tasks using Gemini and Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
